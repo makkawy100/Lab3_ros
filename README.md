@@ -2,6 +2,11 @@
 
 4-DOF robotic arm + 2-finger gripper in **ROS 2 Humble**, **Gazebo Fortress**, and **RViz2**, with analytical FK/IK ([docs/LAB3_KINEMATICS.md](docs/LAB3_KINEMATICS.md)), a `/pick_and_place` action server, optional MoveIt 2 support, and an Arduino serial bridge.
 
+## Team Members
+- Asser Maged - 9478
+- Osama Mohammed - 9686
+- Youssef Mahmoud - 9385
+
 ## 1. Clone, install & build
 
 ```bash
