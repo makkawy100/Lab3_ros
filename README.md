@@ -73,7 +73,7 @@ ros2 action send_goal /pick_and_place arm_interfaces/action/PickAndPlace \
   ros2 topic pub --once /arm_controller/gripper_command std_msgs/msg/Float64 "{data: 1.0}"
   ```
 
-## 5. MoveIt 2 bonus (copy-paste)
+## 5. MoveIt 2 bonus
 
 One-time install:
 ```bash
