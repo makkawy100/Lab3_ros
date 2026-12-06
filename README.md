@@ -2,15 +2,17 @@
 
 4-DOF robotic arm + 2-finger gripper in **ROS 2 Humble**, **Gazebo Fortress**, and **RViz2**, with analytical FK/IK ([docs/LAB3_KINEMATICS.md](docs/LAB3_KINEMATICS.md)), a `/pick_and_place` action server, optional MoveIt 2 support, and an Arduino serial bridge.
 
-## 1. Install dependencies & build
+## 1. Clone, install & build
 
 ```bash
 sudo apt update
 sudo apt install -y ros-humble-ros-gz ros-humble-rviz2 \
   ros-humble-robot-state-publisher python3-colcon-common-extensions \
-  python3-serial python3-tk build-essential
+  python3-serial python3-tk git build-essential
 
-cd ~/Downloads/lab3_package
+cd ~
+git clone https://github.com/makkawy100/Lab3_ros.git
+cd ~/Lab3_ros
 source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 ```
@@ -19,7 +21,7 @@ colcon build --symlink-install
 
 **Terminal 1:**
 ```bash
-cd ~/Downloads/lab3_package
+cd ~/Lab3_ros
 source /opt/ros/humble/setup.bash && source install/setup.bash
 ros2 launch arm_simulation simulation_humble.launch.py
 ```
@@ -34,14 +36,14 @@ The red 30 mm cube starts on the ground at `(0.16, -0.08, 0.015)` m and the gree
 
 **Terminal 2 — Start the action server:**
 ```bash
-cd ~/Downloads/lab3_package
+cd ~/Lab3_ros
 source /opt/ros/humble/setup.bash && source install/setup.bash
 ros2 run arm_control pick_and_place_server
 ```
 
 **Terminal 3 — Send a pick-and-place goal:**
 ```bash
-cd ~/Downloads/lab3_package
+cd ~/Lab3_ros
 source /opt/ros/humble/setup.bash && source install/setup.bash
 ros2 action send_goal /pick_and_place arm_interfaces/action/PickAndPlace \
   "{pick_pose: {position: {x: 0.16, y: -0.08, z: 0.008}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}}, drop_pose: {position: {x: 0.2, y: 0.1, z: 0.04}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}}}" --feedback
@@ -82,7 +84,7 @@ sudo apt install -y ros-humble-moveit ros-humble-ros2-control ros-humble-ros2-co
 
 **Terminal 1 — Launch Gazebo + RViz2 + MoveIt 2:**
 ```bash
-cd ~/Downloads/lab3_package
+cd ~/Lab3_ros
 pkill -9 -f "ign gazebo"
 source /opt/ros/humble/setup.bash
 source install/setup.bash
@@ -91,7 +93,7 @@ ros2 launch arm_moveit_config moveit_gazebo.launch.py
 
 **Terminal 2 — Run MoveIt 2 pick-and-place** *(after Terminal 1 prints `Configured and activated arm_controller`)*:
 ```bash
-cd ~/Downloads/lab3_package
+cd ~/Lab3_ros
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 ros2 run arm_moveit_config pick_and_place_moveit.py --sim-time
