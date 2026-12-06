@@ -101,8 +101,7 @@ ros2 run arm_moveit_config pick_and_place_moveit.py --sim-time
 
 *(Mock hardware without Gazebo: run `ros2 launch arm_moveit_config moveit_mock.launch.py rviz:=true` in Terminal 1 and `ros2 run arm_moveit_config pick_and_place_moveit.py` in Terminal 2.)*
 
-## 6. Hardware & tests
+## 6. Hardware & docs
 
 - **Arduino servos (dry-run / live):** `ros2 launch arm_simulation simulation_humble.launch.py hardware:=true dry_run:=false port:=/dev/ttyACM0` (firmware in [firmware/arm_servos/arm_servos.ino](firmware/arm_servos/arm_servos.ino)).
-- **Unit tests:** `python3 -m unittest discover -s tests -v`
 - **Kinematics & DH report:** [docs/LAB3_KINEMATICS.md](docs/LAB3_KINEMATICS.md) and [docs/Lab3_Kinematics_Report.pdf](docs/Lab3_Kinematics_Report.pdf).
