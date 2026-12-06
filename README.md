@@ -54,33 +54,7 @@ ros2 action send_goal /pick_and_place arm_interfaces/action/PickAndPlace \
   "{pick_pose: {position: {x: 0.16, y: -0.08, z: 0.008}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}}, drop_pose: {position: {x: 0.2, y: 0.1, z: 0.04}, orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}}}" --feedback
 ```
 
-## 4. Manual control (optional)
-
-- **Slider GUI:**
-  ```bash
-  ros2 run arm_control sliders
-  ```
-
-- **Send a multi-point trajectory via CLI** (arm joints `joint1`..`joint4` only, within `[-1.5708, 1.5708]` rad and `<= 1.5 rad/s`):
-  ```bash
-  ros2 topic pub --once /arm_controller/joint_trajectory trajectory_msgs/msg/JointTrajectory "{
-    joint_names: ['joint1', 'joint2', 'joint3', 'joint4'],
-    points: [
-      {positions: [-1.2217, -1.2217, 0.0, 0.0], time_from_start: {sec: 1, nanosec: 500000000}},
-      {positions: [1.0472, -1.2217, 0.0, 0.0], time_from_start: {sec: 3, nanosec: 500000000}},
-      {positions: [1.0472, 1.0472, 0.0, 0.0], time_from_start: {sec: 5, nanosec: 500000000}},
-      {positions: [1.0472, -1.2217, 0.0, 0.0], time_from_start: {sec: 7, nanosec: 500000000}},
-      {positions: [-1.2217, -1.2217, 0.0, 0.0], time_from_start: {sec: 9, nanosec: 500000000}}
-    ]
-  }"
-  ```
-
-- **Open / close the gripper via CLI** (`0.0` = open, `1.0` = closed):
-  ```bash
-  ros2 topic pub --once /arm_controller/gripper_command std_msgs/msg/Float64 "{data: 1.0}"
-  ```
-
-## 5. MoveIt 2 bonus
+## 4. MoveIt 2 bonus
 
 One-time install:
 ```bash
@@ -106,7 +80,7 @@ ros2 run arm_moveit_config pick_and_place_moveit.py --sim-time
 
 *(Mock hardware without Gazebo: run `ros2 launch arm_moveit_config moveit_mock.launch.py rviz:=true` in Terminal 1 and `ros2 run arm_moveit_config pick_and_place_moveit.py` in Terminal 2.)*
 
-## 6. Hardware & docs
+## 5. Hardware & docs
 
 - **Arduino servos (dry-run / live):** `ros2 launch arm_simulation simulation_humble.launch.py hardware:=true dry_run:=false port:=/dev/ttyACM0` (firmware in [firmware/arm_servos/arm_servos.ino](firmware/arm_servos/arm_servos.ino)).
 - **Kinematics & DH report:** [docs/LAB3_KINEMATICS.md](docs/LAB3_KINEMATICS.md) and [docs/Lab3_Kinematics_Report.pdf](docs/Lab3_Kinematics_Report.pdf).
