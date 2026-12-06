@@ -1,0 +1,260 @@
+<robot name="assignment_arm">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0.0 0.0 0.0355" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.071" />
+      </geometry>
+      <material name="base_link_color">
+        <color rgba="0.18 0.22 0.28 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0355" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.071" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0 0.0 0.0355" rpy="0 0 0" />
+      <mass value="0.4" />
+      <inertia ixx="0.000328033" iyy="0.000328033" izz="0.00032" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <link name="L1">
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 0.1" />
+      </geometry>
+      <material name="L1_color">
+        <color rgba="0.1 0.55 0.85 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.025 0.1" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.05" rpy="0 0 0" />
+      <mass value="0.12" />
+      <inertia ixx="0.00010625" iyy="0.00010625" izz="1.25e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <link name="L2">
+    <visual>
+      <origin xyz="0.064 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.128 0.025 0.025" />
+      </geometry>
+      <material name="L2_color">
+        <color rgba="0.1 0.7 0.65 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.064 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.128 0.025 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.064 0 0" rpy="0 0 0" />
+      <mass value="0.12" />
+      <inertia ixx="1.25e-05" iyy="0.00017009" izz="0.00017009" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <link name="L3">
+    <visual>
+      <origin xyz="0.035 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.022 0.022" />
+      </geometry>
+      <material name="L3_color">
+        <color rgba="0.95 0.6 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.035 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.022 0.022" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.035 0 0" rpy="0 0 0" />
+      <mass value="0.08" />
+      <inertia ixx="6.45333e-06" iyy="3.58933e-05" izz="3.58933e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <link name="end_effector">
+    <visual>
+      <origin xyz="0.04 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08 0.028 0.018" />
+      </geometry>
+      <material name="end_effector_color">
+        <color rgba="0.8 0.25 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.04 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08 0.028 0.018" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.04 0 0" rpy="0 0 0" />
+      <mass value="0.04" />
+      <inertia ixx="3.69333e-06" iyy="2.24133e-05" izz="2.39467e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="joint1" type="revolute">
+    <parent link="base_link" />
+    <child link="L1" />
+    <origin xyz="0 0 0.071" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57079632679" upper="1.57079632679" effort="5" velocity="1.5" />
+    <dynamics damping="0.1" friction="0.02" />
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="L1" />
+    <child link="L2" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.57079632679" upper="1.57079632679" effort="5" velocity="1.5" />
+    <dynamics damping="0.1" friction="0.02" />
+  </joint>
+  <joint name="joint3" type="revolute">
+    <parent link="L2" />
+    <child link="L3" />
+    <origin xyz="0.128 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.57079632679" upper="1.57079632679" effort="5" velocity="1.5" />
+    <dynamics damping="0.1" friction="0.02" />
+  </joint>
+  <joint name="joint4" type="revolute">
+    <parent link="L3" />
+    <child link="end_effector" />
+    <origin xyz="0.07 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.57079632679" upper="1.57079632679" effort="5" velocity="1.5" />
+    <dynamics damping="0.1" friction="0.02" />
+  </joint>
+  <!-- Lab 3 gripper: two fingers that close toward the tool axis. The tool tip (joint4 + 0.11 m, the brief's end effector length) is the fingertip; the fingers are the last 0.03 m. -->
+  <link name="finger_left">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.006 0.012" />
+      </geometry>
+      <material name="finger_left_color">
+        <color rgba="0.85 0.85 0.9 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0225 -0.012 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.024 0.012" />
+      </geometry>
+      <material name="finger_left_strut_color">
+        <color rgba="0.85 0.85 0.9 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.006 0.012" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1.2e-07" iyy="7.9e-07" izz="7.5e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="finger_left_joint" type="prismatic">
+    <parent link="end_effector" />
+    <child link="finger_left" />
+    <origin xyz="0.095 0.034 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="0.03" effort="20" velocity="0.1" />
+    <dynamics damping="0.2" friction="0.0" />
+  </joint>
+  <link name="finger_right">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.006 0.012" />
+      </geometry>
+      <material name="finger_right_color">
+        <color rgba="0.85 0.85 0.9 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0225 0.012 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.024 0.012" />
+      </geometry>
+      <material name="finger_right_strut_color">
+        <color rgba="0.85 0.85 0.9 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.006 0.012" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1.2e-07" iyy="7.9e-07" izz="7.5e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="finger_right_joint" type="prismatic">
+    <parent link="end_effector" />
+    <child link="finger_right" />
+    <origin xyz="0.095 -0.034 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.03" effort="20" velocity="0.1" />
+    <dynamics damping="0.2" friction="0.0" />
+  </joint>
+
+  <link name="tool_tip"/>
+  <joint name="tool_tip_joint" type="fixed">
+    <parent link="end_effector"/>
+    <child link="tool_tip"/>
+    <origin xyz="0.11 0 0" rpy="0 0 0"/>
+  </joint>
+  <ros2_control name="ArmSystem" type="system">
+    <hardware>
+      <plugin>ign_ros2_control/IgnitionSystem</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position"><param name="min">-1.5708</param><param name="max">1.5708</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position"><param name="min">-1.5708</param><param name="max">1.5708</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint3">
+      <command_interface name="position"><param name="min">-1.5708</param><param name="max">1.5708</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="joint4">
+      <command_interface name="position"><param name="min">-1.5708</param><param name="max">1.5708</param></command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+      <parameters>$(ARM_CONTROLLERS_YAML)</parameters>
+    </plugin>
+  </gazebo>
+</robot>
